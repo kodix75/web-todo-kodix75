@@ -61,10 +61,44 @@ let todos: Todo[] = loadTodos() ?? []
 // --- Render ---
 function renderTodo(todo: Todo): void {
   const li = document.createElement('li')
-  li.textContent = todo.text
+  const fieldset = document.createElement('fieldset')
+  fieldset.classList.add('format-option')
+  const legend = document.createElement('legend')
+  legend.textContent = 'Option :'
+  const div = document.createElement('div')
+  div.classList.add('todo-manage')
+  const label = document.createElement('label')
+  const checkBox = document.createElement('input')
+  checkBox.classList.add('checkbox-input')
+  checkBox.type = 'checkbox'
+  checkBox.checked = todo.done
+  checkBox.addEventListener('change', () => {
+    todo.done = checkBox.checked
+    li.classList.toggle('done', todo.done)
+    saveTodos(todos)
+  })
+  label.append(checkBox, 'Done')
+  label.classList.add('check-box')
+  const deleteBtn = document.createElement('button')
+  deleteBtn.classList.add('delete-btn', 'card-style')
+  deleteBtn.type = 'button'
+  deleteBtn.textContent = 'Delete'
+  deleteBtn.addEventListener('click', () => {
+    const id = li.dataset.id
+    if (!id) return
+    todos = todos.filter((t) => t.id !== id)
+    renderAll()
+    saveTodos(todos)
+  })
+  div.append(label, deleteBtn)
+  fieldset.append(legend, div)
+  const span = document.createElement('span')
+  span.textContent = todo.text
+  span.classList.add('todo-text', 'card-style')
   li.dataset.id = todo.id
-  li.classList.add('todo-item', 'card-style')
-  if (todo.done) li.classList.add('done')
+  li.classList.add('todo-item')
+  li.classList.toggle('done', todo.done)
+  li.append(span, fieldset)
   todoElements.appendChild(li)
 }
 function renderAll(): void {
