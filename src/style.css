@@ -47,7 +47,6 @@ nav {
   font-weight: bold;
 }
 
-
 #todo-input {
   flex: 1 1 20rem;
   min-width: 0;
@@ -184,7 +183,6 @@ nav {
   padding: 0 1rem;
   overflow-wrap: anywhere;
 }
-
 
 .todo-item.done {
   filter: grayscale(1) opacity(0.55);
