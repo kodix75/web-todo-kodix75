@@ -1,21 +1,24 @@
 @import url("https://cdn.jsdelivr.net/gh/mshaugh/nerdfont-webfonts@v3.3.0/build/firacode-nerd-font.css");
 
-body {
-  padding: 0;
+* {
   margin: 0;
-  cursor: default;
-  user-select: none;
+  padding: 0;
 }
 
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
   font-family: "FiraCode Nerd Font", monospace;
   font-size: 1.15rem;
   font-weight: 500;
 }
 
 main {
-  display: flex;
-  justify-content: center;
+  padding-inline: 1rem;
 }
 
 header {
@@ -24,10 +27,34 @@ header {
   padding: 1.5rem;
 }
 
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+@media (max-width: 45rem) {
+  nav {
+    gap: 1rem;
+  }
+}
+
 #error-message {
   display: none;
   color: red;
   font-weight: bold;
+}
+
+
+#todo-input {
+  flex: 1 1 20rem;
+  min-width: 0;
+  max-width: 36rem;
+  height: 3.5rem;
+  padding: 0.5rem;
+  user-select: none;
 }
 
 #todo-input::placeholder {
@@ -36,53 +63,68 @@ header {
   font-weight: 600;
 }
 
-#todo-input {
-  width: 36rem;
-  height: 3.5rem;
-  padding: 0.5rem;
+#todo-input:focus,
+#todo-input:hover {
+  outline: 0.15rem solid #ff2200;
+  outline-offset: 0;
+  box-shadow: none;
 }
 
 #todo-form {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 54rem;
 }
 
 .card-format {
-  width: 54rem;
+  width: 100%;
+  max-width: 54rem;
+  margin-inline: auto;
   padding: 1.4rem;
 }
 
 .card-style {
   border: 0.3rem solid rgba(102, 6, 6);
   border-radius: 0.35rem;
-  align-self: center;
 }
 
 .format-option {
-  display: flex;
-  border: 0.28rem solid rgb(102, 6, 6);
-  border-radius: 0.35rem;
-  align-self: center;
-  height: 6.6rem;
-  width: 16rem;
-  padding: 0.85rem;
-  box-sizing: border-box;
-  margin: 0;
-  line-height: 0.1;
+  flex: 1 1 0;
+  position: relative;
+  min-inline-size: 0;
+}
+
+.todo-text,
+.format-option {
+  min-width: 0;
+  min-height: 0;
+  height: 6.4rem;
+  padding: 0.6rem 0.8rem;
+  line-height: normal;
+}
+
+.format-option legend {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  background: white;
+  padding: 0 0.4rem;
+  line-height: 1;
+  font-size: 1rem;
 }
 
 .delete-btn {
-  background: rgb(255, 255, 255);
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font-family: inherit;
 }
 
 .checkbox-input {
-  display: flex;
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-  padding: 0.5rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: red;
 }
 
 .check-box {
@@ -97,66 +139,59 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 14.2rem;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  gap: 7rem;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
 }
 
 #todo-elements {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin: 0;
+  user-select: none;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0.3rem;
 }
 
 #add-todo-button {
+  flex: 0 0 auto;
   cursor: pointer;
   width: 10rem;
-  height: 100%;
-  font-weight: 600;
+  height: 3.5rem;
   font-size: 1.3rem;
   background: white;
   user-select: none;
+  font-family: inherit;
 }
 
 .todo-item {
   display: flex;
-  align-self: center;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 54rem;
+  padding: 0.8rem;
   user-select: none;
-  gap: 2rem;
-  line-height: 0.4;
   order: 0;
 }
 
 .todo-text {
+  flex: 2 1 0;
   display: flex;
-  width: 33rem;
-  padding: 0rem 1rem;
-  height: 6.05rem;
   align-items: center;
+  padding: 0 1rem;
+  overflow-wrap: anywhere;
 }
 
+
 .todo-item.done {
-  position: relative;
   filter: grayscale(1) opacity(0.55);
   order: 1;
 }
 
-.todo-item.done::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 47.5%;
-  height: 0.2rem;
-  width: 52.5rem;
-  color: rgb(175, 14, 14);
-  border-radius: 0rem;
-  transform: translateX(1.5%);
-  background: currentColor;
-  pointer-events: none;
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.2rem;
 }

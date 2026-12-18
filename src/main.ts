@@ -58,11 +58,22 @@ function loadTodos(): Todo[] | null {
 }
 // --- State ---
 let todos: Todo[] = loadTodos() ?? []
+// --- Verify task value ---
+function commitTodos(next: Todo[]): boolean {
+  if (saveTodos(next)) {
+    todos = next
+    errorMessage.style.display = 'none'
+    return true
+  }
+  errorMessage.textContent = "Couldn't save your change"
+  errorMessage.style.display = 'contents'
+  return false
+}
 // --- Render ---
 function renderTodo(todo: Todo): void {
   const li = document.createElement('li')
   const fieldset = document.createElement('fieldset')
-  fieldset.classList.add('format-option')
+  fieldset.classList.add('format-option', 'card-style')
   const legend = document.createElement('legend')
   legend.textContent = 'Option :'
   const div = document.createElement('div')
@@ -73,9 +84,15 @@ function renderTodo(todo: Todo): void {
   checkBox.type = 'checkbox'
   checkBox.checked = todo.done
   checkBox.addEventListener('change', () => {
-    todo.done = checkBox.checked
-    li.classList.toggle('done', todo.done)
-    saveTodos(todos)
+    const latest = loadTodos() ?? todos
+    const next = latest.map((t) =>
+      t.id === todo.id ? { ...t, done: checkBox.checked } : t,
+    )
+    if (!commitTodos(next)) {
+      checkBox.checked = !checkBox.checked
+      return
+    }
+    renderAll()
   })
   label.append(checkBox, 'Done')
   label.classList.add('check-box')
@@ -86,9 +103,9 @@ function renderTodo(todo: Todo): void {
   deleteBtn.addEventListener('click', () => {
     const id = li.dataset.id
     if (!id) return
-    todos = todos.filter((t) => t.id !== id)
+    const latest = loadTodos() ?? todos
+    if (!commitTodos(latest.filter((t) => t.id !== id))) return
     renderAll()
-    saveTodos(todos)
   })
   div.append(label, deleteBtn)
   fieldset.append(legend, div)
@@ -109,6 +126,7 @@ function renderAll(): void {
 function addTask(): void {
   const text = todoInput.value.trim()
   if (text === '') {
+    errorMessage.textContent = 'Please enter a task.'
     errorMessage.style.display = 'contents'
     return
   }
@@ -120,10 +138,8 @@ function addTask(): void {
     done: false,
   }
   const latest = loadTodos() ?? todos
-  latest.push(newTodo)
-  todos = latest
+  if (!commitTodos([...latest, newTodo])) return
   renderAll()
-  saveTodos(todos)
 }
 // --- Events ---
 todoForm.addEventListener('submit', (event: SubmitEvent) => {
@@ -133,7 +149,9 @@ todoForm.addEventListener('submit', (event: SubmitEvent) => {
 })
 window.addEventListener('storage', (event: StorageEvent) => {
   if (event.key !== TODOS_KEY && event.key !== null) return
-  todos = loadTodos() ?? todos
+  const loaded = loadTodos()
+  if (loaded === null) return
+  todos = loaded
   renderAll()
 })
 // --- Render All ---
