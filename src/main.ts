@@ -24,8 +24,14 @@ const { todoInput, errorMessage, todoElements, todoForm } = checkedElement
 // --- Storage keys ---
 const TODOS_KEY = 'todos'
 // --- Save ---
-function saveTodos(todos: Todo[]): void {
-  localStorage.setItem(TODOS_KEY, JSON.stringify(todos))
+function saveTodos(todos: Todo[]): boolean {
+  try {
+    localStorage.setItem(TODOS_KEY, JSON.stringify(todos))
+    return true
+  } catch (err) {
+    console.error('Could not save todos', err)
+    return false
+  }
 }
 // ---- Load ----
 function isTodo(x: unknown): x is Todo {
@@ -38,27 +44,78 @@ function isTodo(x: unknown): x is Todo {
   )
 }
 
-function loadTodos(): Todo[] {
-  const rawTodo = localStorage.getItem(TODOS_KEY)
-  if (rawTodo === null) return []
-
+function loadTodos(): Todo[] | null {
   try {
+    const rawTodo = localStorage.getItem(TODOS_KEY)
+    if (rawTodo === null) return []
     const parsed: unknown = JSON.parse(rawTodo)
     if (!Array.isArray(parsed)) return []
     return parsed.filter(isTodo)
   } catch {
-    return []
+    console.log('Error task did not load or is false')
+    return null
   }
 }
 // --- State ---
-const todos: Todo[] = loadTodos()
+let todos: Todo[] = loadTodos() ?? []
+// --- Verify task value ---
+function commitTodos(next: Todo[]): boolean {
+  if (saveTodos(next)) {
+    todos = next
+    errorMessage.style.display = 'none'
+    return true
+  }
+  errorMessage.textContent = "Couldn't save your change"
+  errorMessage.style.display = 'contents'
+  return false
+}
 // --- Render ---
 function renderTodo(todo: Todo): void {
   const li = document.createElement('li')
-  li.textContent = todo.text
+  const fieldset = document.createElement('fieldset')
+  fieldset.classList.add('format-option', 'card-style')
+  const legend = document.createElement('legend')
+  legend.textContent = 'Option :'
+  const div = document.createElement('div')
+  div.classList.add('todo-manage')
+  const label = document.createElement('label')
+  const checkBox = document.createElement('input')
+  checkBox.classList.add('checkbox-input')
+  checkBox.type = 'checkbox'
+  checkBox.checked = todo.done
+  checkBox.addEventListener('change', () => {
+    const latest = loadTodos() ?? todos
+    const next = latest.map((t) =>
+      t.id === todo.id ? { ...t, done: checkBox.checked } : t,
+    )
+    if (!commitTodos(next)) {
+      checkBox.checked = !checkBox.checked
+      return
+    }
+    renderAll()
+  })
+  label.append(checkBox, 'Done')
+  label.classList.add('check-box')
+  const deleteBtn = document.createElement('button')
+  deleteBtn.classList.add('delete-btn', 'card-style')
+  deleteBtn.type = 'button'
+  deleteBtn.textContent = 'Delete'
+  deleteBtn.addEventListener('click', () => {
+    const id = li.dataset.id
+    if (!id) return
+    const latest = loadTodos() ?? todos
+    if (!commitTodos(latest.filter((t) => t.id !== id))) return
+    renderAll()
+  })
+  div.append(label, deleteBtn)
+  fieldset.append(legend, div)
+  const span = document.createElement('span')
+  span.textContent = todo.text
+  span.classList.add('todo-text', 'card-style')
   li.dataset.id = todo.id
-  li.classList.add('todo-item', 'card-style')
-  if (todo.done) li.classList.add('done')
+  li.classList.add('todo-item')
+  li.classList.toggle('done', todo.done)
+  li.append(span, fieldset)
   todoElements.appendChild(li)
 }
 function renderAll(): void {
@@ -69,6 +126,7 @@ function renderAll(): void {
 function addTask(): void {
   const text = todoInput.value.trim()
   if (text === '') {
+    errorMessage.textContent = 'Please enter a task.'
     errorMessage.style.display = 'contents'
     return
   }
@@ -79,9 +137,9 @@ function addTask(): void {
     text,
     done: false,
   }
-  todos.push(newTodo)
-  renderTodo(newTodo)
-  saveTodos(todos)
+  const latest = loadTodos() ?? todos
+  if (!commitTodos([...latest, newTodo])) return
+  renderAll()
 }
 // --- Events ---
 todoForm.addEventListener('submit', (event: SubmitEvent) => {
@@ -89,6 +147,12 @@ todoForm.addEventListener('submit', (event: SubmitEvent) => {
   addTask()
   todoInput.value = ''
 })
-
+window.addEventListener('storage', (event: StorageEvent) => {
+  if (event.key !== TODOS_KEY && event.key !== null) return
+  const loaded = loadTodos()
+  if (loaded === null) return
+  todos = loaded
+  renderAll()
+})
 // --- Render All ---
 renderAll()
