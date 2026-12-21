@@ -72,12 +72,14 @@ function commitTodos(next: Todo[]): boolean {
 // --- Render ---
 function renderTodo(todo: Todo): void {
   const li = document.createElement('li')
-  const fieldset = document.createElement('fieldset')
-  fieldset.classList.add('format-option', 'card-style')
-  const legend = document.createElement('legend')
-  legend.textContent = 'Option :'
-  const div = document.createElement('div')
-  div.classList.add('todo-manage')
+  const optionFieldset = document.createElement('fieldset')
+  const taskFieldset = document.createElement('fieldset')
+  optionFieldset.classList.add('format-option')
+  taskFieldset.classList.add('format-task')
+  const optionLegend = document.createElement('legend')
+  const taskLegend = document.createElement('legend')
+  taskLegend.textContent = 'Task :'
+  optionLegend.textContent = 'Option :'
   const label = document.createElement('label')
   const checkBox = document.createElement('input')
   checkBox.classList.add('checkbox-input')
@@ -107,21 +109,26 @@ function renderTodo(todo: Todo): void {
     if (!commitTodos(latest.filter((t) => t.id !== id))) return
     renderAll()
   })
-  div.append(label, deleteBtn)
-  fieldset.append(legend, div)
+  taskFieldset.append(taskLegend)
+  optionFieldset.append(optionLegend, label, deleteBtn)
   const span = document.createElement('span')
   span.textContent = todo.text
-  span.classList.add('todo-text', 'card-style')
+  span.classList.add('todo-text')
+  taskFieldset.append(span)
+  const separator = document.createElement('div')
+  separator.classList.add('todo-separator')
+  separator.setAttribute('aria-hidden', 'true')
   li.dataset.id = todo.id
-  li.classList.add('todo-item')
+  li.classList.add('todo-item', 'card-style')
   li.classList.toggle('done', todo.done)
-  li.append(span, fieldset)
+  li.append(taskFieldset, separator, optionFieldset)
   todoElements.appendChild(li)
 }
 function renderAll(): void {
   todoElements.innerHTML = ''
   todos.forEach(renderTodo)
 }
+
 // --- Add ---
 function addTask(): void {
   const text = todoInput.value.trim()
