@@ -24,7 +24,7 @@ main {
 header {
   display: flex;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 nav {
@@ -39,6 +39,10 @@ nav {
   nav {
     gap: 1rem;
   }
+}
+
+.menu-manage {
+  padding: 1rem;
 }
 
 #error-message {
@@ -76,11 +80,16 @@ nav {
   max-width: 54rem;
 }
 
+.todo-manage {
+  position: relative;
+  justify-content: space-between;
+}
+
 .card-format {
   width: 100%;
   max-width: 54rem;
   margin-inline: auto;
-  padding: 1.4rem;
+  padding: 1.2rem;
 }
 
 .card-style {
@@ -88,21 +97,41 @@ nav {
   border-radius: 0.35rem;
 }
 
-.format-option {
+.format-option,
+.format-task {
   flex: 1 1 0;
   position: relative;
-  min-inline-size: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+}
+
+.format-task {
+  flex: 2 1 0;
 }
 
 .todo-text,
 .format-option {
   min-width: 0;
-  height: 6.4rem;
+  min-height: 6.4rem;
   padding: 0.6rem 0.8rem;
   line-height: normal;
 }
 
-.format-option legend {
+.todo-text {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  line-height: 1;
+}
+
+.format-option legend,
+.format-task legend,
+.todo-manage legend {
   position: absolute;
   top: 0;
   left: 1rem;
@@ -110,10 +139,10 @@ nav {
   background: white;
   padding: 0 0.4rem;
   line-height: 1;
-  font-size: 1rem;
 }
 
-.delete-btn {
+.delete-btn,
+#delete-all {
   display: flex;
   place-items: center;
   cursor: pointer;
@@ -126,7 +155,8 @@ nav {
     color 0.25s ease;
 }
 
-.delete-btn:hover {
+.delete-btn:hover,
+#delete-all:hover {
   background-color: red;
   color: white;
   border: 0.3rem solid red;
@@ -146,22 +176,14 @@ nav {
   font-size: 1.4rem;
 }
 
-.todo-manage {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
-  height: 100%;
-}
-
 #todo-elements {
   display: flex;
   flex-direction: column;
   user-select: none;
   margin: 0 auto;
   list-style: none;
-  padding: 0.3rem;
+  padding: 1rem;
+  gap: 1rem;
 }
 
 #add-todo-button {
@@ -169,7 +191,7 @@ nav {
   cursor: pointer;
   width: 10rem;
   height: 3.5rem;
-  font-size: 1.3rem;
+  font-size: 1rem;
   background: white;
   user-select: none;
   font-family: inherit;
@@ -177,24 +199,13 @@ nav {
 
 .todo-item {
   display: flex;
-  flex-wrap: wrap;
+  position: relative;
   align-items: stretch;
-  justify-content: center;
   gap: 1rem;
   width: 100%;
   max-width: 54rem;
-  padding: 0.8rem;
   user-select: none;
   order: 0;
-}
-
-.todo-text {
-  flex: 2 1 0;
-  text-align: center;
-  height: fit-content;
-  min-height: 6.4rem;
-  padding: 2.2rem;
-  overflow-wrap: break-word;
 }
 
 .todo-item.done {
@@ -205,4 +216,13 @@ nav {
 .todo-item.done .todo-text {
   text-decoration: line-through;
   text-decoration-thickness: 0.2rem;
+}
+
+.todo-separator {
+  width: 0.25rem;
+  align-self: stretch;
+  flex: 0 0 auto;
+  border-radius: 1rem;
+  background: rgba(102, 6, 6);
+  margin: 0.5rem 0rem;
 }
