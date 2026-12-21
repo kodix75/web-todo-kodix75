@@ -24,7 +24,7 @@ main {
 header {
   display: flex;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 nav {
@@ -39,6 +39,10 @@ nav {
   nav {
     gap: 1rem;
   }
+}
+
+.menu-manage {
+  padding: 1rem;
 }
 
 #error-message {
@@ -76,11 +80,16 @@ nav {
   max-width: 54rem;
 }
 
+.todo-manage {
+  position: relative;
+  justify-content: space-between;
+}
+
 .card-format {
   width: 100%;
   max-width: 54rem;
   margin-inline: auto;
-  padding: 1.4rem;
+  padding: 1.2rem;
 }
 
 .card-style {
@@ -121,7 +130,8 @@ nav {
 }
 
 .format-option legend,
-.format-task legend {
+.format-task legend,
+.todo-manage legend {
   position: absolute;
   top: 0;
   left: 1rem;
@@ -131,7 +141,8 @@ nav {
   line-height: 1;
 }
 
-.delete-btn {
+.delete-btn,
+#delete-all {
   display: flex;
   place-items: center;
   cursor: pointer;
@@ -144,7 +155,8 @@ nav {
     color 0.25s ease;
 }
 
-.delete-btn:hover {
+.delete-btn:hover,
+#delete-all:hover {
   background-color: red;
   color: white;
   border: 0.3rem solid red;
@@ -179,7 +191,7 @@ nav {
   cursor: pointer;
   width: 10rem;
   height: 3.5rem;
-  font-size: 1.3rem;
+  font-size: 1rem;
   background: white;
   user-select: none;
   font-family: inherit;

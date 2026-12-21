@@ -18,8 +18,9 @@ const checkedElement = {
   todoElements: checkNull<HTMLUListElement>('#todo-elements'),
   errorMessage: checkNull<HTMLSpanElement>('#error-message'),
   todoForm: checkNull<HTMLFormElement>('#todo-form'),
+  deleteAll: checkNull<HTMLButtonElement>('#delete-all'),
 }
-const { todoInput, errorMessage, todoElements, todoForm } = checkedElement
+const { todoInput, errorMessage, todoElements, todoForm, deleteAll } = checkedElement
 
 // --- Storage keys ---
 const TODOS_KEY = 'todos'
@@ -125,6 +126,7 @@ function renderTodo(todo: Todo): void {
   todoElements.appendChild(li)
 }
 function renderAll(): void {
+  deleteAll.disabled = todos.length === 0
   todoElements.innerHTML = ''
   todos.forEach(renderTodo)
 }
@@ -153,6 +155,11 @@ todoForm.addEventListener('submit', (event: SubmitEvent) => {
   event.preventDefault()
   addTask()
   todoInput.value = ''
+})
+deleteAll.addEventListener('click', () => {
+  if (!todos.length) return
+  if (!commitTodos([])) return
+  renderAll()
 })
 window.addEventListener('storage', (event: StorageEvent) => {
   if (event.key !== TODOS_KEY && event.key !== null) return
