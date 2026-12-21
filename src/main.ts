@@ -99,7 +99,7 @@ function renderTodo(todo: Todo): void {
   const deleteBtn = document.createElement('button')
   deleteBtn.classList.add('delete-btn', 'card-style')
   deleteBtn.type = 'button'
-  deleteBtn.textContent = 'Delete'
+  deleteBtn.innerHTML = '<span>Delete</span>'
   deleteBtn.addEventListener('click', () => {
     const id = li.dataset.id
     if (!id) return

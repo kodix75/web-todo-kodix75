@@ -97,7 +97,6 @@ nav {
 .todo-text,
 .format-option {
   min-width: 0;
-  min-height: 0;
   height: 6.4rem;
   padding: 0.6rem 0.8rem;
   line-height: normal;
@@ -115,9 +114,22 @@ nav {
 }
 
 .delete-btn {
+  display: flex;
+  place-items: center;
   cursor: pointer;
-  padding: 0.25rem 0.6rem;
+  padding: 0.7rem 0.9rem;
+  overflow: hidden;
   font-family: inherit;
+  font-size: 1rem;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.delete-btn:hover {
+  background-color: red;
+  color: white;
+  border: 0.3rem solid red;
 }
 
 .checkbox-input {
@@ -178,10 +190,11 @@ nav {
 
 .todo-text {
   flex: 2 1 0;
-  display: flex;
-  align-items: center;
-  padding: 0 1rem;
-  overflow-wrap: anywhere;
+  text-align: center;
+  height: fit-content;
+  min-height: 6.4rem;
+  padding: 2.2rem;
+  overflow-wrap: break-word;
 }
 
 .todo-item.done {
