@@ -208,7 +208,6 @@ nav {
   order: 0;
 }
 
-
 .todo-item.done {
   filter: grayscale(1) opacity(0.55);
   order: 1;

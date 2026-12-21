@@ -20,7 +20,8 @@ const checkedElement = {
   todoForm: checkNull<HTMLFormElement>('#todo-form'),
   deleteAll: checkNull<HTMLButtonElement>('#delete-all'),
 }
-const { todoInput, errorMessage, todoElements, todoForm, deleteAll } = checkedElement
+const { todoInput, errorMessage, todoElements, todoForm, deleteAll } =
+  checkedElement
 
 // --- Storage keys ---
 const TODOS_KEY = 'todos'
